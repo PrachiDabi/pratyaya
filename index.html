@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Pratyaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400&family=Encode+Sans+Expanded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      background: #000;
+      color: #fff;
+    }
+
+    body {
+      font-family: "Encode Sans Expanded", sans-serif;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      opacity: 0.72;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .Header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: #000;
+      padding: 18px 72px;
+    }
+
+    .HeaderLogo {
+      width: 92px;
+      height: auto;
+    }
+
+    .HeaderName {
+      margin: 0;
+      font-family: "Encode Sans", sans-serif;
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 33px;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .Hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 64vh;
+      padding: 36px 72px 64px;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .HeroImage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    .HeroShade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.12) 42%, rgba(0, 0, 0, 0) 68%);
+      pointer-events: none;
+    }
+
+    .HeroCopy {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+    }
+
+    .HeroTagline {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .HeroTitle,
+    .ContactTitle {
+      margin: 0;
+      font-size: clamp(2.4rem, 5.33vw, 4.79375rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .Contact {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.15fr) minmax(220px, 0.9fr) minmax(280px, 1.15fr);
+      column-gap: 48px;
+      row-gap: 36px;
+      align-items: start;
+      padding: 72px 64px 64px;
+      background: #000;
+    }
+
+    .ContactTitle {
+      margin: 0;
+    }
+
+    .ContactLinks {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      padding-top: 6px;
+    }
+
+    .ContactLabel,
+    .AddressLabel {
+      margin: 0 0 2px;
+      color: #b3b3b3;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .ContactValue {
+      margin: 0;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .ContactAddress {
+      padding-top: 6px;
+      max-width: 380px;
+    }
+
+    .AddressBlock {
+      margin: 0;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 400;
+      font-style: normal;
+      line-height: 1.2;
+    }
+
+    .StudioName {
+      font-weight: 700;
+    }
+
+    .PuneStudio {
+      display: block;
+      margin-top: 26px;
+    }
+
+    .PhoneList {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 28px;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .Copyright {
+      margin: 48px 0 0;
+      color: #d0d0d0;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    @media (max-width: 1180px) {
+      .TitleLine {
+        display: block;
+      }
+
+      .Header {
+        padding: 16px 36px;
+      }
+
+      .Hero {
+        padding: 28px 36px 48px;
+      }
+
+      .HeroTagline {
+        font-size: 1.05rem;
+      }
+
+      .Contact {
+        column-gap: 28px;
+        padding: 56px 36px 48px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .Header {
+        padding: 14px 24px;
+      }
+
+      .Hero {
+        min-height: 62vh;
+        padding: 24px 24px 36px;
+      }
+
+      .HeaderLogo {
+        width: 76px;
+      }
+
+      .Contact {
+        grid-template-columns: 1fr;
+        padding: 48px 24px 40px;
+        row-gap: 32px;
+      }
+
+      .ContactAddress {
+        max-width: 460px;
+      }
+
+      .Copyright {
+        margin-top: 36px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .Header {
+        padding: 12px 18px;
+      }
+
+      .Hero {
+        padding: 20px 18px 32px;
+      }
+
+      .HeaderName {
+        font-size: 15px;
+        line-height: 20px;
+      }
+
+      .HeaderLogo {
+        width: 64px;
+      }
+
+      .Contact {
+        padding: 40px 18px 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="Header">
+    <img class="HeaderLogo" src="Images/LogoWhite.png" alt="Studio Pratyaya">
+    <p class="HeaderName">Studio Pratyaya</p>
+  </header>
+  <section class="Hero">
+    <img class="HeroImage" src="Images/HeroImage.png" alt="Unfinished concrete interior opening onto trees and sky">
+    <div class="HeroShade" aria-hidden="true"></div>
+    <div class="HeroCopy">
+      <p class="HeroTagline">Turning Design into Living memories</p>
+      <h1 class="HeroTitle"><span class="TitleLine">Site under</span> <span class="TitleLine">Construction</span></h1>
+    </div>
+  </section>
+
+  <section class="Contact" id="Contact" aria-labelledby="ContactTitle">
+    <h2 class="ContactTitle" id="ContactTitle">Contact</h2>
+
+    <div class="ContactLinks">
+      <div class="ContactGroup">
+        <p class="ContactLabel">Email:</p>
+        <p class="ContactValue"><a href="mailto:studiopratyaya@gmail.com">studiopratyaya@gmail.com</a></p>
+      </div>
+      <div class="ContactGroup">
+        <p class="ContactLabel">Instagram:</p>
+        <p class="ContactValue"><a href="https://www.instagram.com/studio_pratyaya/" target="_blank" rel="noopener noreferrer">@studio_pratyaya</a></p>
+      </div>
+      <div class="ContactGroup">
+        <p class="ContactLabel">LinkedIn:</p>
+        <p class="ContactValue"><a href="https://www.linkedin.com/search/results/all/?keywords=Studio%20Pratyaya" target="_blank" rel="noopener noreferrer">Studio Pratyaya</a></p>
+      </div>
+    </div>
+
+    <div class="ContactAddress">
+      <p class="AddressLabel">Address:</p>
+      <address class="AddressBlock">
+        <span class="StudioName">Satara Studio,</span><br>
+        Studio Pratyaya<br>
+        3rd floor, Siddhai Commercial Complex,<br>
+        710 Shanivar peth, Devi chowk,<br>
+        Satara- 415002
+        <span class="PuneStudio">
+          <span class="StudioName">Pune Studio,</span><br>
+          Coming Soon
+        </span>
+      </address>
+      <div class="PhoneList">
+        <a href="tel:+919373088155">+91 9373088155</a>
+        <a href="tel:+918087792552">+91 8087792552</a>
+      </div>
+      <p class="Copyright">Studio Pratyaya©<br>2026 All Rights Reserved</p>
+    </div>
+  </section>
+</body>
+</html>
